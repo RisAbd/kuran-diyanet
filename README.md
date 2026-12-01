@@ -8,6 +8,7 @@ pages/001.webp … pages/605.webp     мусхаф: 1380×1998, WebP q60 (~77 М
 pages/606.webp … pages/608.webp     хатм-дуа
 pages/609.webp … pages/610.webp     знаки вакфа
 pages/611.webp … pages/613.webp     фихрист
+pages4x/NNN.webp                    те же 613 страниц шириной 2400 (WebP q55, ~142 МБ) — для телефона боком
 source/kuran.pdf                    исходный PDF Диянета без изменений (24 МБ)
 ```
 
@@ -40,6 +41,7 @@ PDF уже свёрстан по страницам — с той же раск�
 pdftoppm -scale-to-x 1380 -scale-to-y -1 -f $((N+1)) -l $((N+1)) -png source/kuran.pdf tmp   # N = 1…605
 pdftoppm -scale-to-x 1380 -scale-to-y -1 -f $((N+2)) -l $((N+2)) -png source/kuran.pdf tmp   # N = 606…613
 magick tmp-*.png -strip -quality 60 -define webp:method=6 pages/NNN.webp
+# pages4x: то же с -scale-to-x 2400 и -quality 55
 ```
 
 SVG постранично пробовали: обычная страница 700 КБ (145 КБ gzip) против ~130 КБ WebP, а орнаменты в PDF
